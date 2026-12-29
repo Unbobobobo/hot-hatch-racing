@@ -1,0 +1,33 @@
+#memorial{
+ position:absolute;inset:0;z-index:14;display:grid;place-items:center;
+ padding:clamp(8px,2.5%,28px);background:#050a10cf;color:#f4f6f8;
+ font-family:system-ui,-apple-system,sans-serif
+}
+#memorial section{
+ width:min(100%,860px);max-height:100%;padding:clamp(10px,2.4%,24px);overflow:auto;
+ background:#111e29;border:1px solid #52636b;border-radius:10px;box-shadow:0 14px 60px #0009
+}
+#memorial header,#memorial .memorial-car{display:flex;justify-content:space-between;align-items:center;gap:9px}
+#memorial h2,#memorial h3,#memorial p,#memorial figure{margin:0}
+#memorial h2{font-size:clamp(17px,3vw,28px);color:#ffd23c}
+#memorial h3{font-size:clamp(14px,2.2vw,21px)}
+#memorial p,#memorial label{font-size:clamp(11px,1.7vw,13px);color:#b5c4cc}
+#memorial p{margin-top:4px}
+#memorial .memorial-grid{display:grid;grid-template-columns:minmax(105px,28%) minmax(0,1fr);gap:clamp(10px,2vw,21px);margin-top:12px}
+#memorial aside{min-width:0;display:grid;align-content:start;gap:5px}
+#memorial .memorial-list{max-height:min(46vh,250px);overflow:auto;display:grid;gap:4px;touch-action:pan-y}
+#memorial select,#memorial button{
+ border:1px solid #506671;border-radius:5px;background:#223441;color:#f4f6f8;
+ min-height:30px;padding:5px 9px;font:650 clamp(11px,1.65vw,14px) system-ui,sans-serif;cursor:pointer
+}
+#memorial .memorial-list button{text-align:left}
+#memorial button[aria-pressed=true]{border-color:#ffd23c;color:#ffdf72;background:#3e3621}
+#memorial :focus-visible{outline:2px solid #ffea99;outline-offset:1px}
+#memorial figure{display:grid;place-items:center;background:#09131c;border-radius:6px;overflow:hidden}
+#memorial :is(img,canvas){display:block;width:100%;aspect-ratio:1.76;object-fit:contain;max-height:min(49vh,360px)}
+#memorial canvas{position:static;height:auto}
+#memorial .memorial-car{margin-top:8px}
+#memorial .memorial-angles{display:flex;gap:4px;flex:none}
+.sideways #memorial .memorial-list{max-height:calc(var(--game-h)*.54)}
+.sideways #memorial :is(img,canvas){max-height:calc(var(--game-h)*.56)}
+#memorial[hidden],#memorial [hidden]{display:none}

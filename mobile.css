@@ -1,0 +1,55 @@
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%;height:100dvh}
+#hud{touch-action:none;-webkit-touch-callout:none}
+#safe{position:fixed;visibility:hidden;inset:0;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#settings[hidden],#update-game[hidden],#set-toast[hidden]{display:none}
+#settings{touch-action:pan-y;position:fixed;inset:0;background:#040c15bf;display:grid;place-items:center;z-index:13;color:#f6fafb;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;--su:min(1vw,1.54vh);--su:min(1vw,1.54dvh)}
+.set-window{width:calc(86 * var(--su));position:relative;max-height:94%;overflow:auto;background:#0c1822;border:1px solid #3c4d5b;border-radius:calc(1.8 * var(--su));padding:calc(3.2 * var(--su)) calc(3.7 * var(--su)) calc(2.1 * var(--su));box-shadow:0 16px 60px #0006;outline:none;font-size:calc(2.15 * var(--su));font-weight:700}
+.set-window:before{position:absolute;top:0;left:5.2%;width:14%;height:calc(.65 * var(--su));background:linear-gradient(90deg,#ffd23c 0 72%,transparent 72% 79%,#faffff 79% 100%);transform:skew(-24deg);content:''}
+#settings header,#settings footer,#settings h3,#settings button,#settings header>div{display:flex;align-items:center;gap:calc(1.3 * var(--su))}
+#settings header,#settings footer{justify-content:space-between}
+#settings header>div{font-size:calc(3.9 * var(--su));font-style:italic;font-weight:850}
+#settings i{transform:skew(-22deg);width:calc(1.6 * var(--su));height:calc(3.2 * var(--su));background:#ffd23c;box-shadow:calc(1.1 * var(--su)) 0 #213320,calc(1.6 * var(--su)) 0 #f4f9f8;margin-right:calc(1.7 * var(--su))}
+#settings button{appearance:none;color:inherit;font:inherit;background:#1b2c39;border:1px solid transparent;cursor:pointer;border-radius:calc(1 * var(--su));padding:calc(1.42 * var(--su));text-align:left;touch-action:manipulation}
+#settings button:hover,#settings button:focus-visible{border-color:#93c0cb;outline:none}
+#settings button:active{background:#394e5a}
+#settings svg:not(.layout-pic){width:calc(3.1 * var(--su));height:calc(3.1 * var(--su));flex:none}
+#settings header button{padding:calc(1.08 * var(--su))}
+.set-columns{display:grid;grid-template-columns:.93fr 1.18fr;gap:calc(2.8 * var(--su));margin:calc(2.15 * var(--su)) 0 calc(2.65 * var(--su))}
+.set-left,.set-layouts{display:grid;gap:calc(1.3 * var(--su))}
+.set-left{grid-template-rows:1fr 1fr 1.33fr}
+.set-left button{padding-inline:calc(2 * var(--su))!important}
+.set-left .switch,#settings [data-setting=assist] .switch{margin-left:auto;width:calc(6.7 * var(--su));height:calc(3.6 * var(--su));border-radius:50px;padding:calc(.43 * var(--su));background:#516470;display:flex;align-items:center}
+.set-left .switch:before,#settings [data-setting=assist] .switch:before{content:'';display:block;background:#e1eef3;width:calc(2.74 * var(--su));height:calc(2.74 * var(--su));border-radius:50%}
+#settings [aria-checked=true] .switch{background:#ffd23c;justify-content:flex-end}
+#settings [aria-checked=true] .switch:before{background:#101d24}
+#settings [data-setting=music]{color:#85949f;background:#16242e}
+#settings [data-setting=music] .switch{opacity:.48}
+#settings [data-setting=driver] svg{color:#65ede0}
+#settings [data-setting=driver] svg:last-child{margin-left:auto;width:calc(2.5 * var(--su))}
+#settings small{display:block;color:#a5becd;font-size:calc(1.65 * var(--su));font-weight:500;margin-top:calc(.38 * var(--su))}
+#settings h3{font-size:calc(2.13 * var(--su));margin:0;color:#c6d5df}
+#settings .layout-pic{width:54%;flex:none}
+#settings .set-layouts button{padding:calc(1.55 * var(--su)) calc(1 * var(--su));white-space:nowrap;font-size:calc(2.03 * var(--su))}
+#settings button[aria-pressed=true]{background:#493713;border-color:#edbf32;color:#ffd23c}
+#settings .set-layouts b{flex:none;width:calc(2.65 * var(--su));height:calc(2.65 * var(--su));border:1px solid #607584;border-radius:50%;margin-left:auto;display:grid;place-items:center}
+#settings .set-layouts b svg{width:90%;height:90%;opacity:0}
+#settings button[aria-pressed=true] b{background:#ffd23c;color:#142127;border-color:#ffd23c}
+#settings button[aria-pressed=true] b svg{opacity:1;stroke-width:3}
+#settings footer{font-size:calc(1.77 * var(--su));color:#adc1ce;padding-top:calc(1.7 * var(--su));border-top:1px solid #344653;font-weight:550}
+#settings [data-setting=assist]{width:100%;margin-bottom:calc(1.45 * var(--su));padding:calc(1.25 * var(--su)) calc(1.8 * var(--su))}
+#settings [data-setting=assist] span{display:flex;align-items:center;gap:calc(2.3 * var(--su));font-size:calc(2.03 * var(--su))}
+#settings [data-setting=assist] small{margin:0;font-size:calc(1.67 * var(--su))}
+.touch .set-columns{margin:calc(1.6 * var(--su)) 0}
+.touch #settings footer{padding-top:calc(1.25 * var(--su))}
+#settings footer strong{color:#ffd23c;font-style:italic}
+#set-toast{position:absolute;z-index:3;top:49%;left:50%;transform:translate(-50%,-50%);border:1px solid #627584;border-radius:calc(.9 * var(--su));background:#071018f7;padding:calc(1.55 * var(--su)) calc(3.2 * var(--su));box-shadow:0 4px 16px #0008;font-size:calc(2.4 * var(--su));white-space:nowrap;pointer-events:none}
+#update-game{position:fixed;z-index:10;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 16px;color:#0e191d;font-weight:bold;background:#ffd23c;border:none;border-radius:8px;cursor:pointer}
+.touch #cloud{background:#03101ace;touch-action:pan-y}
+.touch #cloud .cloud-window{max-height:92dvh;overscroll-behavior:contain;touch-action:pan-y}
+.touch #cloud .cloud-code input:not([readonly]){font-size:max(16px,min(2vw,3.9vh));touch-action:manipulation}
+.touch #cloud input{-webkit-touch-callout:default;user-select:text;-webkit-user-select:text}
+.touch #cloud .cloud-code input[readonly]{font-size:min(1.8vw,3.15dvh)}
+.touch .cloud-window{scroll-padding:10px}
+.touch #cloud button{min-height:32px}
+.touch #cloud .cloud-actions button{min-height:37px}
+@media(orientation:landscape) and (min-aspect-ratio:5/3){.touch #cloud .cloud-window{width:min(81vw,145dvh);max-height:94dvh}.touch #cloud .cloud-code input[readonly]{font-size:min(1.95vw,3.35dvh)}}

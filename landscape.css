@@ -1,0 +1,29 @@
+/* Clockwise in physical portrait. All DOM panels share the rotated
+   containing block, while the modal dialog lives in the browser top layer. */
+html.touch.sideways body{
+ position:absolute;inset:0 auto auto 0;width:var(--game-w);height:var(--game-h);
+ transform-origin:0 0;transform:translateX(var(--game-h)) rotate(90deg);
+}
+.sideways #safe{
+ padding:env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top)
+}
+.sideways #settings{--su:min(calc(var(--game-w) / 100),calc(var(--game-h) / 65))}
+.sideways #whats-new{--wn:min(calc(var(--game-w) / 100),calc(var(--game-h) / 63.3))}
+.sideways #whats-new section{width:min(89%,calc(101 * var(--wn)));padding:calc(2.65 * var(--wn)) calc(4 * var(--wn))}
+.sideways #whats-new li{padding-block:calc(.9 * var(--wn))}
+.sideways #whats-new .news-bar{margin:calc(1.35 * var(--wn)) 0 calc(1.5 * var(--wn))}
+.sideways #whats-new p{line-height:1.43}
+.touch.sideways #cloud .cloud-window{width:min(81%,calc(var(--game-h)*1.45));max-height:94%}
+.touch.sideways #cloud .cloud-code input[readonly]{font-size:min(calc(var(--game-w)*.0195),calc(var(--game-h)*.0335))}
+.touch.sideways #cloud .cloud-code input:not([readonly]){font-size:16px}
+.sideways #update-game{bottom:max(10px,env(safe-area-inset-left))}
+.sideways #rankings{
+ font-size:clamp(11.5px,calc(var(--game-w)*.0175),14px);
+ padding:max(5px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-top))
+}
+.sideways #rankings footer{display:none}
+.sideways .rank-split{padding:0 .72em .6em;gap:.5em}
+.sideways #edit-driver[open]{
+ position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg);
+ width:min(460px,84dvh);max-width:90dvh;max-height:90vw
+}
