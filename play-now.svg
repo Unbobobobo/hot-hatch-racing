@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 68" width="380" height="68" role="img" aria-labelledby="title">
+  <title id="title">立即开玩 · Play Now</title>
+  <rect x="1" y="1" width="378" height="66" rx="11" fill="#ffd23c" stroke="#101e28" stroke-width="2"/>
+  <g fill="#0b1821">
+    <g transform="translate(353 4) skewX(-14)" opacity=".18">
+      <path d="M0 0h10v10H0zM10 10h10v10H10zM0 20h10v10H0zM10 30h10v10H10zM0 40h10v10H0zM10 50h10v10H10z"/>
+    </g>
+    <path d="M12 0H74L56 68H12Q0 68 0 56V12Q0 0 12 0Z"/>
+    <path fill="#ffd23c" d="M24 20q0-3 3-1l22 13q3 2 0 4L27 49q-3 2-3-1z"/>
+    <text x="88" y="43" font-size="25" font-weight="800" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">立即开玩</text>
+    <path d="M206 21h2l-7 26h-2z" opacity=".55"/>
+    <text x="220" y="42" font-size="21" font-weight="900" font-style="italic" font-family="Arial,Helvetica,sans-serif">PLAY NOW</text>
+  </g>
+</svg>
