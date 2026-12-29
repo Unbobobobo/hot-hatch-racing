@@ -45,7 +45,7 @@ export class DriverForm {
   const name=cleanName(this.input.value),n=charCount(name)
   const error=n>12||name.length>144
   this.count.textContent=n+' / 12'
-  this.tip.textContent=t(error?'最多输入 12 个字符':'昵称仅保存在本机，留空用「车手」。')
+  this.tip.textContent=t(error?'最多输入 12 个字符':'绑定后昵称会显示在世界榜，留空用「车手」。请勿填写车手码。')
   this.tip.classList.toggle('error',error)
   this.input.setAttribute('aria-invalid',String(error))
   return !error

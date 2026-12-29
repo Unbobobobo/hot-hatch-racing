@@ -40,7 +40,7 @@ export class Settings{
    '<div class="set-general"><div class="set-columns"><div class="set-left">'+
    '<button data-setting="sound" role="switch" aria-label="声音">'+pictogram('sound')+'<span>声音</span><b class="switch"></b></button>'+
    '<button data-setting="music" role="switch" aria-label="音乐，未实装" aria-checked="false">'+pictogram('music')+'<span>音乐</span><b class="switch"></b></button>'+
-   '<button disabled><span>本机存档<small>仅保存在此浏览器</small></span></button></div>'+
+   '<button data-setting="driver">'+pictogram('cloud')+'<span>车手码<small id="set-cloud"></small></span>'+pictogram('chevron')+'</button></div>'+
    '<div class="set-profile"><div class="set-language"><h3>语言</h3>'+option('language','zh','中文')+option('language','en','English')+'</div></div></div></div>'+
    '<div class="set-display" hidden>'+
    '<div class="view-row"><h3>画质</h3>'+[['auto','自动'],['low','流畅'],['medium','均衡'],['high','高清']].map(([v,n])=>option('quality',v,n)).join('')+'</div>'+
@@ -52,8 +52,8 @@ export class Settings{
    '</div>'+
    '<article class="set-about" hidden aria-labelledby="about-title"><h3 id="about-title">关于与隐私</h3>'+
    '<p>本游戏为独立创作，车辆和场景经过艺术化改编。游戏与现实中的汽车厂商、赛事及赛道运营方无隶属、赞助或背书关系。游戏参数仅供娱乐。</p>'+
-   '<p>这是本机版。昵称、设置、进度和成绩保存在此浏览器，不上传到服务器。</p>'+
-   '<p>清除网站数据会删除本地记录。此版本不连接车手码、世界排名或影子服务。</p>'+
+   '<p>连接车手码后，联网时会自动提交昵称、单人计时成绩和累计胜场。榜单公开昵称、车型、挡位、用时或分难度胜场。计时榜首的行驶轨迹会作为影子供其他车手跟跑。</p>'+
+   '<p>游戏使用设备或车手码生成的标识区分车手。云存档由你开启，进度加密后同步。删除云存档只移除云端存档副本，公开榜单单独保存。请勿将车手码或联系方式用作昵称。</p>'+
    '<p>游戏使用 Three.js。路线数据可在此下载。</p>'+
    '<p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a></p>'+
    '<p>DGM1 ©GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de [Daten bearbeitet]<br><a href="https://registry.gdi-de.org/id/de.rp.vermkv/ab69aa3d-e786-41f8-95dc-7b34abb06c41" target="_blank" rel="noopener noreferrer">DGM1</a> · <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener noreferrer">Datenlizenz Deutschland 2.0</a></p>'+
@@ -167,6 +167,7 @@ export class Settings{
   this.el.querySelector('[data-setting=assist]')?.setAttribute('aria-checked',String(g.touch.assist))
   this.el.querySelector('[data-setting=sound]').setAttribute('aria-checked',String(g.sound))
   for(const i of [0,1])this.el.querySelector('[data-setting=scheme'+i+']').setAttribute('aria-pressed',String(g.touch.scheme===i))
+  this.el.querySelector('#set-cloud').textContent=g.cloud.sync.binding?g.cloud.status:'连接或创建云存档'
   const manual=!!g.race.manual
   if(this.previewManual!==manual){
    this.el.querySelector('[data-setting=scheme1] .layout-pic').outerHTML=preview(1,manual)

@@ -200,10 +200,11 @@ export function mobileMenu(u,g){
  backdrop(u)
  if(g.nordSelect){nordDialog(u,g);return}
  const c=u.c;c.save();c.translate(-2,0);c.scale(.79,.79);u.wordmark();c.restore()
- const row=W-334
+ const row=W-431
  button(u,'achievements','成就',row,14,96,42,false,13)
  button(u,'memorial','纪念阁',row+100,14,74,42,false,13)
- button(u,'practice','换挡练习',row+178,14,110,42,false,13)
+ button(u,'world','世界排名',row+178,14,93,42,false,13)
+ button(u,'practice','换挡练习',row+275,14,110,42,false,13)
  gearIcon(u,W-23,35,.98)
  const title=g.records.equippedTitle
  if(title){
@@ -232,7 +233,7 @@ export function mobileMenu(u,g){
   u.hit('course'+id,x+4+i*span,178,span,14)
  }
  options(u,x+3,198,w-3,'模式','format',['八人赛','单人计时'],Number(t.solo))
- if(t.solo)u.txt(t.source===14&&!g.records.focusUnlocked?'Focus挑战 · '+targetTime()+' 内完赛':'独自发车，挑战自己的用时',x+5,266,14,cyan,690)
+ if(t.solo)u.txt(t.source===14&&!g.records.focusUnlocked?'Focus挑战 · '+targetTime()+' 内完赛':'独自发车 · 挑战世界排名',x+5,266,14,cyan,690)
  else options(u,x+3,246,w-3,'对手','level',difficulties,g.level)
  if(m.manualOnly){
   u.txt('变速箱',x+3,314,14,dim,700)

@@ -4,6 +4,8 @@ import {courses,regularIds,regularCourses,originalPaintCourses,paintCourses} fro
 import {layoutKey} from './course-key.js'
 import {previousCourseCount,pre90CourseCount,previousAwards,preserveCollection,preserveHonda,preservePreMiniCollection,worldMilestones,legacyV80,normalizeV80,rowsFor,allDifficultyProgress,winCount,addCount,finishCounters,colorState} from './career-titles.js'
 import {progressFor,availableTier,variant,tierChoices,focusLimit,focusSources,focusWinKey,focusStage} from './progression.js'
+// Keep prior GitHub saves in place. The wire format is independent of the
+// browser's storage namespace, and another localhost game may own other keys.
 export const prefix='hhr-local-v12-'
 export function read(key,fallback){
  try { return JSON.parse(localStorage.getItem(prefix+key))??fallback } catch { return fallback }
@@ -33,12 +35,19 @@ export function courseKey(t){
  const distance=!t.open&&t.laps===1?'-one':t.laps>2?'-laps'+t.laps:''
  return (t.streetFlow?.recordKey??layoutKey(t))+distance
 }
+// Victory totals persist across layout revisions. Times and replay data
+// are keyed by actual geometry so unlike circuits never share a ghost.
+const originalBoards={13:'times-1q3lqfp-one',14:'times-1p6bo2s-one'}
+export const winBoardKey=t=>originalBoards[t.source]??courseKey(t)
 export const scoreKeyFor=(t,solo=t.solo)=>courseKey(t)+(solo?'-solo':'')
 const trophyKeys=courses.map(t=>t.name)
 // Older career saves used display names. A rename must move both the trophy
 // and all three difficulty medals together, without creating a second cup.
 const oldNames=['风暴海岸','崎岖峡湾','风车群岛','矿洞急坠','黄金文明','不夜工厂','圣托里尼','田园瀑布','拦江大坝','航天基地','盘根错节']
 const aliases=new Map(oldNames.map((name,i)=>[name,courses.find(t=>t.source===i+1)?.name]))
+// Map names used by the old offline edition to shared career identifiers.
+aliases.set('努南',courses.find(t=>t.source===13).name)
+aliases.set('努北',courses.find(t=>t.source===14).name)
 export const currentCourseName=name=>aliases.get(name)??name
 const asCourseNames=names=>Array.isArray(names)?names.map(currentCourseName):[]
 // The original eight wins constitute the paint challenge. Other events

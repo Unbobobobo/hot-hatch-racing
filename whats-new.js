@@ -36,7 +36,7 @@ export class WhatsNew{
    else if(action==='newer'||action==='older')this.render(this.index+(action==='older'?1:-1))
    else if(action==='close'||action==='ok')this.close()
   })
-  if(read('whats-new-seen','')!==release.version)this.open(false)
+  if(read('connected-news-seen','')!==release.version)this.open(false)
  }
  get opened(){return !this.root.hidden}
  render(index,expanded=false){
@@ -84,7 +84,7 @@ export class WhatsNew{
  }
  close(){
   if(!this.opened)return
-  if(!this.returnSettings)save('whats-new-seen',release.version)
+  if(!this.returnSettings)save('connected-news-seen',release.version)
   this.root.hidden=true;this.reset()
   if(this.returnSettings){
    this.g.settings.open(false)

@@ -271,8 +271,9 @@ export class Overlay{
  }
  identity(g){
   const buttons=[
-   ['achievements','成就','H',371,88],
-   ['memorial','纪念阁','J',463,82],
+   ['achievements','成就','H',253,88],
+   ['memorial','纪念阁','J',345,82],
+   ['world','世界排名','B',431,114],
    ['practice','换挡练习','T',549,108]
   ]
   for(const [key,label,shortcut,x,width] of buttons){
@@ -291,7 +292,18 @@ export class Overlay{
    this.hit('titles',306,87,239,33)
   }
  }
- ghostChip(){}
+ ghostChip(g,x,y,w){
+  if(!g.race.track.solo)return
+  const {source,status,entry}=g.ghosts
+  const color=source==='world'?'#ffca70':pale
+  this.box(x,y,w,34,this.hover==='ghostPicker'?'#254256':'#0b1925ed',6)
+  this.dot(x+15,y+17,4,color)
+  const label=source==='world'?'世界第一':'关闭'
+  this.fit('影子  ·  '+label,x+27,y+17,111,12.8,color,740)
+  this.fit(entry?lapsTime(entry.time):source==='off'?'跟跑世界第一':status,x+w-26,y+17,w-165,12.3,white,680,'right')
+  this.txt(source==='world'?'×':'›',x+w-12,y+16,18.4,pale,740,'center')
+  this.hit('ghostPicker',x,y-2,w,38)
+ }
  ghostHUD(g,x,y){
   const entry=g.view.ghost?.entry
   if(!entry||g.race.track.practice)return
@@ -343,7 +355,7 @@ export class Overlay{
    this.hit(key,x-13,205,24,23)
   }
   this.selectRow(234,'模式','format',['八人赛','单人计时'],Number(t.solo))
-  if(t.solo)this.txt(t.source===14&&!g.records.focusUnlocked?'Focus挑战  ·  '+targetTime()+' 内完赛':'独自发车，挑战自己的用时',33,285,13,cyan,650)
+  if(t.solo)this.txt(t.source===14&&!g.records.focusUnlocked?'Focus挑战  ·  '+targetTime()+' 内完赛':'独自发车，挑战世界排名',33,285,13,cyan,650)
   else this.selectRow(271,'对手','level',difficulties,g.level)
   if(m.manualOnly){
    this.txt('变速箱',31,322,13,pale,650)
@@ -703,12 +715,12 @@ export class Overlay{
    this.box(457,158,208,126,'#16262d',7)
    this.resultName(a,185)
    this.fit(a?.stored?(t.solo?'成绩已保存':'生涯进度已保存'):'仅本场有效',561,219,196,13.1,a?.stored?cyan:'#ffa07a',660,'center')
-   this.fit(t.solo?'仅在本机保存':'本图本难度累计 '+g.records.mapWinCount(t,r.level)+' 胜',561,251,193,13.3,pale,630,'center')
+   this.fit(t.solo?'世界排名查看成绩':'本图本难度累计 '+g.records.mapWinCount(t,r.level)+' 胜',561,251,193,13.3,pale,630,'center')
   }else if(a?.stored===false)this.txt('仅本次运行有效',560,317,12.2,'#ff956f',650,'center')
   this.box(48,339,622,1,'#d5edfe27')
 
   this.primary(46,365,227,'再来一局','primary')
-  for(const [x,key,title] of [[566,'home','返回主菜单']]){
+  for(const [x,key,title] of [[366,'world',t.solo?'世界排名':'胜场榜'],[566,'home','返回主菜单']]){
    this.box(x-77,369,154,41,this.hover===key?'#324858':'#1d2d39',6)
    this.txt(title,x,390,14.7,this.hover===key?sun:white,710,'center')
    this.hit(key,x-80,365,160,50)
@@ -767,7 +779,7 @@ export class Overlay{
   }
   this.box(34,383,650,1,'#32444e')
   this.primary(34,397,225,'再来一局','primary')
-  for(const [x,key,label] of [[586,'home','返回主菜单']]){
+  for(const [x,key,label] of [[371,'world','胜场榜'],[586,'home','返回主菜单']]){
    this.box(x-91,400,182,43,this.hover===key?'#324858':'#1f3240',6)
    this.txt(label,x,422,14.5,this.hover===key?sun:white,710,'center')
    this.hit(key,x-94,397,188,49)

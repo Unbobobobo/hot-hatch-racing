@@ -1,10 +1,10 @@
 {
  "summaries": {
   "12.0.0": [
-   "Race seven opponents, try a time trial or practice shifting.",
-   "HardNorth crosses hillside streets. HardSouth winds through orchards. Preview the elevation of both courses.",
-   "Progress stays in this browser. Clearing site data deletes your save.",
-   "Driver codes, online boards and ghosts are unavailable. Find route credits and downloads in Settings → About."
+   "Use Settings → Driver Code to link or create a cloud save shared with the official web game.",
+   "Open the updated build at the old address in the same browser. Compare both saves and choose Merge if you want to keep both.",
+   "Linking enables sync and publishes your nickname, online times and wins. Unlinked results stay on this device.",
+   "Course revisions keep separate times and ghosts. Cars, trophies and wins carry over."
   ]
  },
  "details": {}

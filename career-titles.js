@@ -20,7 +20,12 @@ const thresholds=[1,5,20]
 const numberTitles=name=>thresholds.map((_,i)=>name+(i+1))
 // Milestones, not event counters. Their merge operation is max, even if
 // two devices independently earn a title before either one synchronizes.
-export const worldMilestones=[]
+export const worldMilestones=[
+ ['worldEntry','初登榜单','首次登上世界排名',Infinity],
+ ['world10','崭露头角','任一赛道世界排名进入前 10',10],
+ ['world3','登上领奖台','任一赛道世界排名进入前 3',3],
+ ['world1','世界之巅','任一赛道世界排名第 1',1],
+]
 export const worldFlag=key=>worldMilestones.some(([k])=>k===key)
 export const ringKey='ring'
 const focusFlags=new Set(['focusLap','legacyPaintAll','legacyCivicPaint',...focusSources.flatMap(id=>[focusWinKey(0,id),focusWinKey(1,id)])])

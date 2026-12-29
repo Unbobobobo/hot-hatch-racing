@@ -1,10 +1,10 @@
 import {localize,setLanguage,t} from './locale.js'
 import release from './release-notes.json'
 import {applyLandscape,preferLandscape} from './screen.js'
-import {Ghosts} from './offline.js'
+import {Ghosts} from './ghost-store.js'
+import {Recorder} from './shadow.js'
 import {WhatsNew} from './whats-new.js'
 import {TouchDrive,isPhone} from './controls.js'
-import {DesktopUpdate,desktopPlatform} from './offline.js'
 import {Settings} from './settings.js'
 import {PaintStudio} from './paint-studio.js'
 import {Memorial} from './memorial.js'
@@ -18,8 +18,8 @@ import {Records,read,save} from './records.js'
 import {titleLayout} from './career-titles.js'
 import {DriverForm} from './driver.js'
 import {tierChoices,variant} from './progression.js'
-import {CloudPanel,recoverCloud} from './offline.js'
-import {Rankings} from './offline.js'
+import {CloudPanel,recoverCloud} from './cloud-panel.js'
+import {Rankings} from './rankings.js'
 const fixed=1/120,keys={},road=document.getElementById('road')
 // V5.7 shared one paint for all three hatchbacks. Use that value as a
 // fallback for either new slot without replacing the original preference.
@@ -33,7 +33,7 @@ import {nordId} from './nord-menu.js'
 class Game{
  constructor(){
   setLanguage(read('language','zh'));this.updateLanguage(false)
-  this.mobile=!desktopPlatform()&&isPhone()
+  this.mobile=isPhone()
   document.documentElement.classList.toggle('touch',this.mobile)
   this.rotated=applyLandscape(this.mobile)
   if(this.mobile)preferLandscape()
@@ -81,7 +81,6 @@ class Game{
   this.load(this.selected);this.listen()
   this.rankings.syncWins()
   this.news=new WhatsNew(this,resetKeys)
-  this.updates=new DesktopUpdate(this,resetKeys)
   document.querySelector('#note').style.display='none'
  }
  updateLanguage(redraw=true){
@@ -260,7 +259,7 @@ class Game{
   const repeat=this.phase==='finish'||this.phase==='pause'
   this.touch.reset();this.race.reset();this.race.startSoundTracking(this.sound);this.view.refresh();this.view.clear();this.count=2.34;this.phase='count';this.toast=0;this.pb=false
   if(repeat)this.ghosts.select(this.race.track)
-  this.recorder=null
+  this.recorder=this.race.track.solo&&this.cloud.sync.binding&&navigator.onLine!==false?new Recorder(this.race):null
   this.view.setGhost(this.ghosts.entry)
   this.audio.cue('count');this.race.me.rpm=1200
   this.acc=0;this.redraw();this.play()
@@ -510,10 +509,6 @@ class Game{
    if(this.memorial.opened){this.memorial.keydown(e);return}
    if(this.paintStudio.opened){this.paintStudio.keydown(e);return}
    if(this.news?.opened){this.news.key(e);return}
-   if(this.updates?.opened){
-    if(e.key==='Escape'||e.code==='Escape'){e.preventDefault();this.updates.dismiss()}
-    return
-   }
    if(e.code==='KeyF'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.repeat&&!e.isComposing&&
      !e.target?.matches?.('input,textarea,select')&&!this.cloud.opened&&!this.rankings.opened){
     e.preventDefault();this.settings.fullscreen();return
@@ -552,9 +547,11 @@ class Game{
     return
    }
    if((code==='Comma'||code==='Escape')&&this.phase==='menu'&&!e.repeat){e.preventDefault();this.settings.open();return}
+   if(code==='KeyC'&&this.phase==='menu'&&!e.repeat){e.preventDefault();this.cloud.open();return}
+   if(code==='KeyB'&&this.phase==='menu'&&!e.repeat){e.preventDefault();this.showWorldRank();return}
    if(code==='KeyJ'&&this.phase==='menu'&&!e.repeat){e.preventDefault();this.act('memorial');return}
    if(code==='KeyC'&&this.phase==='garage'&&!e.repeat){e.preventDefault();this.paintStudio.open();return}
-   if(!key&&!['KeyH','KeyQ','KeyT','KeyB','Enter','NumpadEnter','KeyP','Escape','KeyM','KeyA','KeyD','KeyW','KeyR','KeyG','Space'].includes(code))return
+   if(!key&&!['KeyH','KeyQ','KeyT','KeyB','KeyN','Enter','NumpadEnter','KeyP','Escape','KeyM','KeyA','KeyD','KeyW','KeyR','KeyG','Space'].includes(code))return
    if(code==='KeyS'&&!this.live)return
    if((code==='KeyA'||code==='KeyD')&&(!this.race.manual||this.phase!=='running'))return
    e.preventDefault()
