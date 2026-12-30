@@ -1,5 +1,10 @@
 {
  "summaries": {
+  "12.1.0": [
+   "This maintenance update brings the same core to driving, road geometry, ghost playback and frame pacing in both builds.",
+   "Car tuning, controls and routes are unchanged. Keep your driver code, garage, trophies and results.",
+   "The English README on GitHub covers controls, progress sync and running the game locally."
+  ],
   "12.0.0": [
    "Use Settings → Driver Code to link or create a cloud save shared with the official web game.",
    "Open the updated build at the old address in the same browser. Compare both saves and choose Merge if you want to keep both.",
@@ -7,5 +12,11 @@
    "Course revisions keep separate times and ghosts. Cars, trophies and wins carry over."
   ]
  },
- "details": {}
+ "details": {
+  "12.1.0": [
+   "The handling from V12.0 carries over. Shift timing, torque distribution, drift boosts and nitro settings are unchanged.",
+   "Road widths, shortcuts and leader ghosts in Timer follow the same rules. Your graphics settings and frame cap carry over.",
+   "Keep playing on your current device after the update. On a new device, open Settings → Driver code to link your save. Different course layouts still have separate times and ghosts."
+  ]
+ }
 }
