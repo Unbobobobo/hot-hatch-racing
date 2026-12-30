@@ -1,3 +1,5 @@
+import {golfIndex,civicIndex,focusIndex,miniIndex} from './src/driving/catalog.ts'
+export {golfIndex,civicIndex,focusIndex,miniIndex}
 // A finish belongs to the individual model. Keep its original save id: in
 // earlier garages some stock colours used an ordinary swatch, others id 11.
 // This preserves the unlock order, previous selections and collected totals.
@@ -33,7 +35,7 @@ export const models=[
  {name:'福特 Focus',mark:'Focus',year:null,series:'Mk4',body:'五门掀背',brand:5,shape:8,plate:'K  FO  150',exhaust:'single',long:4.382,wide:1.825,tall:1.465,base:2.7,front:.909,hatch:1.344,window:1.907,edition:rallyEdition,raceColor:0x121419,power:1.046,grip:1.051,response:1.081,baseBonus:1.01},
  {name:'MINI Cooper C',mark:'Cooper C',year:null,series:'F66',body:'三门掀背',brand:6,shape:9,plate:'NIMI  C',long:3.876,wide:1.744,tall:1.432,base:2.495,front:.778,hatch:1.223,window:1.666,edition:'红顶格旗',raceColor:0xe9ecec,power:1.014,grip:1.025,response:1.041}
 ].map((m,i)=>({...m,defaultPaint:stockPaintId(i)}))
-export const golfIndex=6,civicIndex=7,focusIndex=8,miniIndex=9
+
 // Keep the original identities for historical results and cloud progress.
 export const activeModels=Object.freeze([4,2,1,miniIndex,golfIndex,focusIndex,civicIndex])
 export const upgradeModels=Object.freeze([4,2,1,miniIndex])

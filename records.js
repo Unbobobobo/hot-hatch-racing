@@ -1,7 +1,8 @@
 import {activeModels,upgradeModels,civicSlot,civicTier,standardName,models,difficulties,golfIndex,civicIndex,focusIndex,miniIndex,golfPaintAward,validPaint,special} from './fleet.js'
 
 import {courses,regularIds,regularCourses,originalPaintCourses,paintCourses} from './track.js'
-import {layoutKey} from './course-key.js'
+import {layoutKey,scoreKeyFor} from './src/track/identity.ts'
+export {courseKey,scoreKeyFor,winBoardKey} from './src/track/identity.ts'
 import {previousCourseCount,pre90CourseCount,previousAwards,preserveCollection,preserveHonda,preservePreMiniCollection,worldMilestones,legacyV80,normalizeV80,rowsFor,allDifficultyProgress,winCount,addCount,finishCounters,colorState} from './career-titles.js'
 import {progressFor,availableTier,variant,tierChoices,focusLimit,focusSources,focusWinKey,focusStage} from './progression.js'
 // Keep prior GitHub saves in place. The wire format is independent of the
@@ -30,16 +31,6 @@ export function validName(value){
  return name.length<=144&&charCount(name)<=12?name:''
 }
 export const driverKey=s=>cleanName(s).normalize('NFKC').toLowerCase()
-export function courseKey(t){
- // Stable layout + distance fingerprint shared with the ranking service.
- const distance=!t.open&&t.laps===1?'-one':t.laps>2?'-laps'+t.laps:''
- return (t.streetFlow?.recordKey??layoutKey(t))+distance
-}
-// Victory totals persist across layout revisions. Times and replay data
-// are keyed by actual geometry so unlike circuits never share a ghost.
-const originalBoards={13:'times-1q3lqfp-one',14:'times-1p6bo2s-one'}
-export const winBoardKey=t=>originalBoards[t.source]??courseKey(t)
-export const scoreKeyFor=(t,solo=t.solo)=>courseKey(t)+(solo?'-solo':'')
 const trophyKeys=courses.map(t=>t.name)
 // Older career saves used display names. A rename must move both the trophy
 // and all three difficulty medals together, without creating a second cup.

@@ -2,7 +2,7 @@ import xy from './route-xy.json' with {type:'json'}
 import height from './route-height.json' with {type:'json'}
 import {isEnglish,localize,setLanguage,t} from './locale.js'
 import {save} from './records.js'
-import {frameRates} from './timing.js'
+import {frameRates} from './src/rendering/frame-clock.ts'
 import {isFullscreen,toggleFullscreen} from './screen.js'
 import {canCoast} from './controls.js'
 import release from './release-notes.json'

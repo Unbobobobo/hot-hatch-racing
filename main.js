@@ -2,7 +2,7 @@ import {localize,setLanguage,t} from './locale.js'
 import release from './release-notes.json'
 import {applyLandscape,preferLandscape} from './screen.js'
 import {Ghosts} from './ghost-store.js'
-import {Recorder} from './shadow.js'
+import {Recorder} from './src/replay/recorder.ts'
 import {WhatsNew} from './whats-new.js'
 import {TouchDrive,isPhone} from './controls.js'
 import {Settings} from './settings.js'
@@ -28,7 +28,7 @@ const input={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',S
 const held=new Set()
 let touchDrive
 function resetKeys(){touchDrive?.reset();held.clear();for(const k in keys)keys[k]=false}
-import {FrameClock,frameRates} from './timing.js'
+import {FrameClock,frameRates} from './src/rendering/frame-clock.ts'
 import {nordId} from './nord-menu.js'
 class Game{
  constructor(){
@@ -43,7 +43,7 @@ class Game{
   this.clock=new FrameClock();this.onFrame=ms=>this.loop(ms)
   const rate=read('web-fps',60),quality=read('web-quality','auto')
   this.fps=frameRates(this.mobile).includes(rate)?rate:60
-  this.view=new View(road,this.mobile,['auto','low','medium','high'].includes(quality)?quality:'auto');this.ui=new Overlay(document.querySelector('#hud'),this.mobile)
+  this.view=new View(road,this.mobile,quality);this.ui=new Overlay(document.querySelector('#hud'),this.mobile)
   this.audio=new RaceAudio();this.sound=read('sound',true);if(!this.sound)this.audio.enable(false)
   this.cloudOK=recoverCloud()
   this.records=new Records();this.rankings=new Rankings(this,resetKeys);this.driver=new DriverForm(this,resetKeys)

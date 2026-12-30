@@ -1,14 +1,14 @@
 import * as T from 'three'
 import {gameSize} from './screen.js'
 import {createCar} from './car.js'
-import {RenderBudget} from './render-budget.js'
+import {RenderBudget} from './src/rendering/render-budget.ts'
 import {FinishShot} from './finish-shot.js'
 import {makeWorld} from './world.js'
 import {makeCrates} from './crates.js'
 import {angle,clamp,ease} from './track.js'
-import {pointOn} from './navigator.js'
+import {pointOn} from './src/track/point-on.ts'
 import {models,palette} from './fleet.js'
-import {shadowAt} from './shadow.js'
+import {shadowAt} from './src/replay/playback.ts'
 const {sin,cos,abs,min,max}=Math
 function shadowMap(){
  const cv=document.createElement('canvas');cv.width=128;cv.height=256

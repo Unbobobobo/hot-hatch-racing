@@ -1,6 +1,6 @@
 import {focusFascia,focusWindows} from './ford-art.js'
 import {finishEdition,finishCustomPaint,decorateCar} from './liveries.js'
-import {driftFlameTime} from './drift-boost.js'
+import {driftFlameTime} from './src/driving/drift-boost.ts'
 import {bodies,oneMCoupe} from './profiles.js'
 import {variant} from './progression.js'
 import {factoryFor,paintColor} from './fleet.js'

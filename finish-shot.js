@@ -1,5 +1,5 @@
 import {angle,clamp,lerp} from './track.js'
-import {pointOn} from './navigator.js'
+import {pointOn} from './src/track/point-on.ts'
 
 const {abs,min,max,sin,cos,exp}=Math
 const smooth=x=>{const p=clamp(x,0,1);return p*p*(3-2*p)}

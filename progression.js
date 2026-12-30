@@ -1,6 +1,6 @@
-import {driveSetup} from './driveline.js'
-import {transmission} from './transmission.js'
-import {driftSetup} from './drift-boost.js'
+import {driveSetup} from './src/driving/driveline.ts'
+import {transmission} from './src/driving/transmission.ts'
+import {driftSetup} from './src/driving/drift-boost.ts'
 import {models,golfIndex,civicIndex,focusIndex,miniIndex,stockPaintId} from './fleet.js'
 
 // The garage slots persist across promotions. A model's index always

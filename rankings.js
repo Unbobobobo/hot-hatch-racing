@@ -1,7 +1,7 @@
 import {localize,t as l} from './locale.js'
 import {courseFormat,courseName,garageName} from './names.js'
 import {courses,playableCourses,playableIds} from './track.js'
-import {winBoardKey} from './records.js'
+import {winBoardKey} from './src/track/identity.ts'
 import {difficulties} from './fleet.js'
 import {RankingAPI} from './ranking-api.js'
 

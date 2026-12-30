@@ -1,7 +1,7 @@
 // One public leader per layout, lap count and mode. No replay data goes to
 // localStorage, IndexedDB or the private cloud save. Only the on/off choice persists.
 import {read,save} from './records.js'
-import {trackKey} from './ranking-api.js'
+import {trackKey} from './src/track/identity.ts'
 export class Ghosts{
  constructor(g){
   this.g=g;this.epoch=0;this.status='关闭';this.source='off';this.entry=null

@@ -1,8 +1,10 @@
 import {cloudEndpoint,cloudAlternate} from './cloud-config.js'
 import {formatCode,newDevice} from './cloud-crypto.js'
-import {courseKey,winBoardKey,prefix,validName} from './records.js'
+import {prefix,validName} from './records.js'
+import {trackKey,winBoardKey} from './src/track/identity.ts'
+export {trackKey}
 import {models,civicIndex,standardName} from './fleet.js'
-import {decodeShadow} from './shadow.js'
+import {decodeShadow} from './src/replay/codec.ts'
 
 const origins=[cloudEndpoint,cloudAlternate].map(url=>url.replace(/\/v1\/save$/,'/v1/rank/'))
 const deviceKey=prefix+'rank-device-v1'
@@ -20,11 +22,6 @@ async function cloudIdentity(code){
  const data=await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:bytes('hot-hatch/keys/1'),
   info:bytes('world-ranking/v1')},key,256)
  return encode(data)
-}
-export function trackKey(track){
- if(!track||track.practice||!Array.isArray(track.points)||track.points.length<2)return null
- const base=courseKey(track)
- return /^times-[a-z0-9]+(?:-one|-laps[3-9])?$/.test(base)?base+(track.solo?'-solo':'-race'):null
 }
 function validFields(r){
  return r&&Number.isSafeInteger(r.ms)&&r.ms>0&&['solo','race'].includes(r.mode)&&typeof r.manual==='boolean'&&

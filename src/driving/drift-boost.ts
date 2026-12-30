@@ -1,8 +1,62 @@
-import {angle} from './track.js'
+import {angle} from '../math/angle.ts'
+import type {GarageSlot, GarageTable, Tier, TrimRow} from './catalog.ts'
+import type {Transmission} from './transmission.ts'
+
+type Slide = readonly [kmh: number, hold: number, brakeRelief?: number]
+type Recovery = readonly [release: number, heading: number, slip: number]
+export interface DriftSetup {
+  readonly gain: number
+  readonly hold: number
+  readonly brakeRelief: number
+  readonly release: number
+  readonly heading: number
+  readonly slip: number
+}
+interface Path {
+  widthAt(distance: number): number
+  at(distance: number): { yaw: number }
+}
+interface DriftRace {
+  readonly track: Path
+  readonly manual: boolean
+  readonly needsReset: boolean
+  readonly penaltyLeft: number
+}
+interface DriftInput {
+  up?: boolean
+  hand?: boolean
+  down?: boolean
+  brake?: boolean
+}
+export interface DriftState {
+  readonly spec: Pick<Transmission, 'limits'> & {
+    readonly speed: number
+    readonly miniBoost: DriftSetup | null
+  }
+  route: (Path & {parallel: boolean}) | null
+  jump: object | null
+  off: boolean
+  v: number
+  vy: number
+  turn: number
+  yaw: number
+  nitro: number
+  chase: number
+  forwardGear: number
+  s: number
+  u: number
+  d: number
+  driftTime: number
+  driftStart: number
+  driftExit: number
+  driftPower: number
+  driftBoost: number
+  driftLock: number
+}
 
 // One row per garage family, in normal upgrade order. Values are the exit
 // gain in km/h, qualifying slide time, and optional handbrake drag relief.
-const trims=[
+const trims: GarageTable<TrimRow<Slide> | null> = [
  [[1.6,.23],[1.8,.25],[2,.28]],
  [[1.7,.25],[1.9,.28],[2.2,.31]],
  [[1,.22,.08],[1.2,.24,.10],[1.3,.25,.12]],
@@ -15,23 +69,25 @@ const trims=[
  [[1.2,.23],[1.4,.24],[1.6,.25]]
 ]
 // Power delivery time, allowable heading error (radians) and residual slip.
-const recovery=[
+const recovery: readonly (Recovery | null)[] = [
  [.15,.30,.22],[.22,.37,.26],[.26,.42,.29],[.22,.36,.24],[.20,.29,.19],null,[.20,.32,.21]
 ]
 export const driftFlameTime=.20
 
-export function driftSetup(model,tier,brand){
+export function driftSetup(model: GarageSlot, tier: Tier, brand: number): DriftSetup | null {
  const trim=trims[model]?.[tier]
  if(!trim)return null
  const [kmh,hold,brakeRelief=0]=trim
- const [release,heading,slip]=recovery[brand]
+ const tuning = recovery[brand]
+ if (!tuning) throw new TypeError('Missing drift recovery for garage family')
+ const [release,heading,slip]=tuning
  const cla=model===5
  const sport=model===7&&tier===2
  return Object.freeze({gain:kmh/3.6,hold,brakeRelief,release:cla ? .31 : release,
   heading:sport ? .25 : heading,slip:sport ? .15 : slip})
 }
 
-export function cancelMiniBoost(car,lock=0){
+export function cancelMiniBoost(car: DriftState, lock = 0): void {
  if(!car.spec.miniBoost)return
  car.driftTime=car.driftExit=car.driftPower=car.driftBoost=0
  car.driftLock=Math.max(car.driftLock,lock)
@@ -39,7 +95,9 @@ export function cancelMiniBoost(car,lock=0){
 
 // Called after the movement and collision passes. A contact on the release
 // tick invalidates that drift before it can award any power.
-export function advanceMiniBoost(race,car,dt,keys){
+export function advanceMiniBoost(
+  race: DriftRace, car: DriftState, dt: number, keys: DriftInput | null | undefined
+): void {
  const tune=car.spec.miniBoost
  if(!keys||!tune)return
  car.driftLock=Math.max(0,car.driftLock-dt)
@@ -78,7 +136,9 @@ export function advanceMiniBoost(race,car,dt,keys){
  if(!keys.up){car.driftPower=car.driftBoost=0;return}
  const spec=car.spec,elapsed=Math.min(car.driftPower,dt)
  const top=62*spec.speed*(1+car.chase)
- const cap=race.manual?Math.min(top,spec.limits[car.forwardGear]*spec.speed*(1+car.chase*.92)):top
+ // The gearbox keeps forwardGear within the current transmission's limits,
+ // even while coasting or shifting. Neutral occupies the unused index zero.
+ const cap=race.manual?Math.min(top,spec.limits[car.forwardGear]!*spec.speed*(1+car.chase*.92)):top
  car.v+=Math.min(Math.max(0,cap-car.v),tune.gain*elapsed/tune.release)
  car.driftPower-=elapsed
 }

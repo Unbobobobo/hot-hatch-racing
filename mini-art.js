@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {finishCustomPaint} from './liveries.js'
-import {driftFlameTime} from './drift-boost.js'
+import {driftFlameTime} from './src/driving/drift-boost.ts'
 import {miniFascia,miniRoofTexture} from './mini-fascia.js'
 
 const sides=[-1,1]

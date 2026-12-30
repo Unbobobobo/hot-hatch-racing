@@ -1,17 +1,12 @@
-import {driveForce} from './driveline.js'
-import {cancelMiniBoost} from './drift-boost.js'
+import {pointOn} from './src/track/point-on.ts'
+export {pointOn}
+import {driveForce} from './src/driving/driveline.ts'
+import {cancelMiniBoost} from './src/driving/drift-boost.ts'
 import {clamp,wrap,angle,ease,lerp} from './track.js'
 const {abs,min,max,sign,sin,cos,sqrt}=Math
 const parallelPace=[.972,1.079,1.082,1.082]
 const shortcutPace=[.966,1.055,1.074,1.074]
 const mainLimit=(t,s)=>t.limitAt?.(s)??t.limit
-export function pointOn(t,c,ds=0,d=c.d){
- if(c.jump?.isDrop){
-  const j=c.jump,p=t.at(j.s+ds,j.d+d-c.d)
-  return {...p,y:c.airY+ds*p.slope,bank:p.bank*j.blend,slope:Math.tan(c.airPitch)}
- }
- return c.route?c.route.at(c.u+ds,d):t.at(c.s+ds,d)
-}
 export function startBranch(t,c,road,force=false){
  if(!road||c.route)return false
  if(!force&&(c.d*road.side<2.56||c.v<=0))return false

@@ -1,21 +1,40 @@
+import type {GarageSlot, GarageTable, TrimRow} from './catalog.ts'
+
+export type GearType = 'DCT' | 'MT' | 'AT' | 'CVT'
+type SixSpeeds = readonly [number, number, number, number, number, number]
+type GearSpeeds = SixSpeeds | readonly [...SixSpeeds, number] | readonly [...SixSpeeds, number, number]
+
+export interface Transmission {
+  readonly gearCount: 6 | 7 | 8
+  readonly gearLabel: string
+  readonly gearType: GearType
+  readonly limits: readonly number[]
+  readonly shiftTime: number
+  readonly autoTime: number
+  readonly perfectTime: number
+}
+
 // The installed hardware is a reference for gear count and spacing. Both
 // control modes drive the same box, apart from the manual-only Civic Type R.
 // Caps are game road speeds (m/s), not claimed manufacturer shift speeds.
-function box(kind,tag,cap,cut){
+function box(kind: GearType, tag: string, cap: GearSpeeds, cut: number): Transmission {
  const gearCount=cap.length
- if(![6,7,8].includes(gearCount)||cap.some((x,i)=>i&&x<=cap[i-1]))throw Error('Invalid gear order')
+ if (![6, 7, 8].includes(gearCount) || cap.some((x, i) => {
+   const prior = cap[i - 1]
+   return prior !== undefined && x <= prior
+ })) throw Error('Invalid gear order')
  const limits=Object.freeze([0,...cap])
  const label=gearCount+'速 '+tag
  // A perfect shift interrupts power for 75% of the automatic shift.
  return Object.freeze({gearCount,gearLabel:label,gearType:kind,limits,shiftTime:cut,autoTime:cut,perfectTime:cut*.75})
 }
-const sTronic=(cap,s=.075)=>box('DCT','S tronic',cap,s)
-const manual=cap=>box('MT','手动',cap,.113)
-const bmw=(cap,s=.095,m=false)=>box('AT',m?'M Steptronic':'Steptronic',cap,s)
-const dct=(cap,s=.078)=>box('DCT','双离合',cap,s)
-const amg=cap=>box('DCT','AMG DCT',cap,.066)
-const dsg=(cap,s=.074)=>box('DCT','DSG',cap,s)
-const boxes=[
+const sTronic=(cap: GearSpeeds,s=.075)=>box('DCT','S tronic',cap,s)
+const manual=(cap: GearSpeeds)=>box('MT','手动',cap,.113)
+const bmw=(cap: GearSpeeds,s=.095,m=false)=>box('AT',m?'M Steptronic':'Steptronic',cap,s)
+const dct=(cap: GearSpeeds,s=.078)=>box('DCT','双离合',cap,s)
+const amg=(cap: GearSpeeds)=>box('DCT','AMG DCT',cap,.066)
+const dsg=(cap: GearSpeeds,s=.074)=>box('DCT','DSG',cap,s)
+const boxes: GarageTable<TrimRow<Transmission>> = [
  // Audi 8X, 8Y.
  [sTronic([15.8,25.3,34.1,42.3,49.2,56.9,66.2]),manual([16.9,26.5,36.4,46.2,55.3,66.2]),manual([17.3,27,36.8,46.1,55.4,66.2])],
  [sTronic([16.35,26.05,35.1,44,50.5,56.9,66.2],.064),sTronic([16.8,26.9,35.7,43.5,50.6,57.3,66.2],.068),sTronic([17.6,27.5,36.1,43.9,51.4,58.4,66.2],.062)],
@@ -34,6 +53,7 @@ const boxes=[
   dct([16.3,26.1,34.9,43.2,50.4,57.8,66.2],.077),
   dct([16.8,26.8,35.6,44,51.2,58.4,66.2],.071)]
 ]
-export function transmission(model,tier=0){
- return boxes[model][tier]??boxes[model][0]
+export function transmission(model: GarageSlot, tier = 0): Transmission {
+  const row = boxes[model]
+  return row[tier] ?? row[0]
 }

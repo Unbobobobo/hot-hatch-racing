@@ -1,5 +1,5 @@
-import {driveForce,axleBalance,clearAxles} from './driveline.js'
-import {advanceMiniBoost,cancelMiniBoost} from './drift-boost.js'
+import {driveForce,axleBalance,clearAxles} from './src/driving/driveline.ts'
+import {advanceMiniBoost,cancelMiniBoost} from './src/driving/drift-boost.ts'
 import {crossedExit,crossingContact} from './crossroads.js'
 import {flyDrop,pointOn,startBranch,exitBranch,followSlip,projectPlayer} from './navigator.js'
 import {clamp,lerp,ease,angle,wrap} from './track.js'

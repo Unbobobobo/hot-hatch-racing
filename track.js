@@ -1,8 +1,10 @@
+import {angle} from './src/math/angle.ts'
+export {angle}
 import {initCrossroads,crossingAt} from './crossroads.js'
-import {widthProfile,streetWidth} from './widths.js'
+import {widthProfile,streetWidth} from './src/track/widths.ts'
 import {compileShortcuts} from './shortcut.js'
 import * as T from 'three'
-export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, wrap=(x,l)=>((x%l)+l)%l, angle=x=>Math.atan2(Math.sin(x),Math.cos(x)), ease=(v,t,k,dt)=>lerp(v,t,1-Math.exp(-k*dt))
+export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, wrap=(x,l)=>((x%l)+l)%l, ease=(v,t,k,dt)=>lerp(v,t,1-Math.exp(-k*dt))
 import {practiceCourse} from './practice.js'
 import {designs} from './sketches.js'
 export const courses=designs

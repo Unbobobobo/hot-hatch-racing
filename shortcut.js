@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {widthProfile,shortcutWidth} from './widths.js'
+import {widthProfile,shortcutWidth} from './src/track/widths.ts'
 import {clamp,angle,wrap,lerp} from './track.js'
 const {sin,cos,abs,min,max,hypot}=Math
 const mainLimit=(t,s)=>t.limitAt?.(s)??t.limit
